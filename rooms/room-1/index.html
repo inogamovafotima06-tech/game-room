@@ -1,23 +1,87 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="uz">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Room 1 (under construction)</title>
+<title>Hech kimni o‘tkazib yubormang</title>
 <style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box;
-         font: 16px/1.5 system-ui, "Segoe UI", sans-serif; background: #151a24; color: #e8ebf2; text-align: center; }
-  main { max-width: 32rem; }
-  h1 { font-size: 1.4rem; margin: 0 0 .5rem; }
-  p { margin: .5rem 0; color: #b7bfd0; }
-  code { background: #232b3b; padding: 2px 6px; border-radius: 4px; color: #e8ebf2; }
+*{box-sizing:border-box}body{margin:0;background:#111923;color:#edf4fa;font:16px/1.6 system-ui,sans-serif;padding:24px}main{max-width:800px;margin:auto}h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.2}.eyebrow{color:#7fe0c4;font-size:.85rem}section{background:#1c2938;border:1px solid #35485e;border-radius:16px;padding:20px;margin:20px 0}.muted,footer{color:#b4c5d6}input{width:100%;accent-color:#7fe0c4;margin:20px 0}output{font-size:1.7rem;color:#7fe0c4;font-weight:700}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:10px;border-bottom:1px solid #35485e}th{font-size:.85rem;color:#b4c5d6}tr.alert{background:#263f49}button{font:inherit;font-weight:700;background:#7fe0c4;color:#102822;border:0;padding:12px 22px;border-radius:8px;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #ffda8b;outline-offset:4px}#feedback{min-height:3em}#exit-code{font-size:1.8rem;letter-spacing:.15em;color:#ffda8b}footer{font-size:.85rem}[hidden]{display:none}
 </style>
-</head>
-<body>
 <main>
-  <h1>Room 1 is being built</h1>
-  <p>This room is being built by its author. Come back after the pull request is merged.</p>
-  <p>Author: the work lives in <code>rooms/room-1/</code>. Replace this page with your puzzle.</p>
+<p class="eyebrow">ROOM 1 · M4C2 · LOGISTIK REGRESSIYA</p>
+<h1>Hech kimni o‘tkazib yubormang</h1>
+<p>Mijozlarni saqlab qolish guruhi uchun ogohlantirish tizimini sozlang. Sonlar o‘ylab topilgan. Natijalar oldindan ma’lum bo‘lgani uchun tizimni sinay olasiz.</p>
+<section>
+<h2>Qulfni ochish sharti</h2>
+<ul><li>Ketgan barcha mijozlar ogohlantirish olsin.</li><li>Qolgan mijozlardan ko‘pi bilan bittasi yolg‘on ogohlantirish olsin.</li></ul>
+<p class="muted">Ehtimol chegaraga teng yoki undan yuqori bo‘lsa, model Yes deydi va ogohlantirish chiqaradi. Chegara ehtimollarning o‘zini o‘zgartirmaydi.</p>
+</section>
+<section>
+<label for="threshold">Qaror chegarasi: <output id="threshold-value" for="threshold">0.65</output></label>
+<input id="threshold" type="range" min="0" max="100" step="1" value="65" aria-describedby="slider-help">
+<p id="slider-help" class="muted">Chegarani suring. Klaviaturada chap va o‘ng strelkalardan foydalanishingiz mumkin.</p>
+<div class="table-wrap"><table><caption>Oltita o‘ylab topilgan mijoz</caption><thead><tr><th scope="col">Mijoz</th><th scope="col">Ketish ehtimoli</th><th scope="col">Haqiqiy natija</th><th scope="col">Model javobi</th></tr></thead><tbody id="customers"></tbody></table></div>
+<p id="counts" aria-live="polite"></p>
+<button id="check" type="button">Javobni tekshirish</button>
+<p id="feedback" role="status"></p>
+<div id="reward" hidden><p>Qulfga shu kod so‘zini kiriting:</p><strong id="exit-code"></strong></div>
+</section>
+<footer>Lesson link: M4C2 — ehtimol chegaraga teng yoki undan yuqori bo‘lsa, ogohlantirish chiqadi. Chegarani o‘zgartirish modelni qayta o‘qitmaydi va ehtimollarni o‘zgartirmaydi.</footer>
 </main>
-</body>
+<script>
+(function () {
+  'use strict';
+  var customers = [
+    {name:'A', score:18, left:false}, {name:'B', score:32, left:false},
+    {name:'C', score:46, left:true}, {name:'D', score:61, left:false},
+    {name:'E', score:77, left:true}, {name:'F', score:89, left:true}
+  ];
+  var slider = document.getElementById('threshold');
+  var feedback = document.getElementById('feedback');
+  var solved = false;
+  function totals() {
+    var threshold = Number(slider.value);
+    return customers.reduce(function (sum, customer) {
+      var alert = customer.score >= threshold;
+      if (alert) sum.alerts++;
+      if (alert && !customer.left) sum.falseAlerts++;
+      if (!alert && customer.left) sum.missed++;
+      return sum;
+    }, {alerts:0, falseAlerts:0, missed:0});
+  }
+  function render() {
+    var threshold = Number(slider.value);
+    document.getElementById('threshold-value').textContent = (threshold / 100).toFixed(2);
+    var body = document.getElementById('customers');
+    body.textContent = '';
+    customers.forEach(function (customer) {
+      var alert = customer.score >= threshold;
+      var row = document.createElement('tr');
+      if (alert) row.className = 'alert';
+      [customer.name, (customer.score / 100).toFixed(2), customer.left ? 'Ketgan' : 'Qolgan', alert ? 'Yes — ogohlantirish' : 'No'].forEach(function (value) {
+        var cell = document.createElement('td'); cell.textContent = value; row.appendChild(cell);
+      });
+      body.appendChild(row);
+    });
+    var sum = totals();
+    document.getElementById('counts').textContent = 'Ogohlantirishlar: ' + sum.alerts + ' · Yolg‘on ogohlantirishlar: ' + sum.falseAlerts + ' · O‘tkazib yuborilgan ketganlar: ' + sum.missed;
+    feedback.textContent = solved ? 'Xona yechildi. Boshqa chegaralarni ham sinab ko‘rishingiz mumkin.' : '';
+  }
+  slider.addEventListener('input', render);
+  document.getElementById('check').addEventListener('click', function () {
+    var sum = totals();
+    if (sum.missed > 0) {
+      feedback.textContent = 'Hali emas: ketgan mijozlardan ' + sum.missed + ' tasi ogohlantirish olmadi. Chegarani pasaytirib ko‘ring, yolg‘on ogohlantirishlarni ham kuzating.';
+    } else if (sum.falseAlerts > 1) {
+      feedback.textContent = 'Hali emas: yolg‘on ogohlantirishlar bittadan ko‘p. Chegarani biroz oshiring, lekin ketgan mijozlarni o‘tkazib yubormang.';
+    } else {
+      feedback.textContent = 'To‘g‘ri! Barcha ketgan mijozlar topildi va yolg‘on ogohlantirish bittadan oshmadi.';
+      document.getElementById('exit-code').textContent = 'SIGNAL';
+      document.getElementById('reward').hidden = false;
+      if (!solved) parent.postMessage({type:'room-solved', slot:'room-1', code:'SIGNAL'}, '*');
+      solved = true;
+    }
+  });
+  render();
+})();
+</script>
 </html>
