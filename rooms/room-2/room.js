@@ -1,12 +1,12 @@
 registerRoom({
   slot: "room-2",
-  status: "todo",
-  title: "Room 2",
-  topic: "",
-  lesson: "",
+  status: "ready",
+  title: "Hech kimni o‘tkazib yubormang",
+  topic: "Logistik regressiya: qaror chegarasi",
+  lesson: "M4C2",
   author: "",
-  code: "",
-  fact: "",
+  code: "SIGNAL",
+  fact: "Ehtimol chegaraga teng yoki undan yuqori bo‘lsa, ogohlantirish chiqadi; chegarani o‘zgartirish modelni qayta o‘qitmaydi va ehtimollarni o‘zgartirmaydi.",
   factSource: "",
   factChecked: false
 });

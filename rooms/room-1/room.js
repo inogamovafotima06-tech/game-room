@@ -1,12 +1,12 @@
 registerRoom({
   slot: "room-1",
-  status: "ready",
-  title: "Hech kimni o‘tkazib yubormang",
-  topic: "Logistik regressiya: qaror chegarasi",
-  lesson: "M4C2",
-  author: "",
-  code: "SIGNAL",
-  fact: "Ehtimol chegaraga teng yoki undan yuqori bo‘lsa, ogohlantirish chiqadi; chegarani o‘zgartirish modelni qayta o‘qitmaydi va ehtimollarni o‘zgartirmaydi.",
+  status: "todo",
+  title: "The Future Column",
+  topic: "T02 — leakage: a feature not known at prediction time",
+  lesson: "M3C5",
+  author: "Team Lead",
+  code: "FUTURE",
+  fact: "A feature recorded only after the outcome is not available before the prediction and cannot be used as a model input.",
   factSource: "",
   factChecked: false
 });
