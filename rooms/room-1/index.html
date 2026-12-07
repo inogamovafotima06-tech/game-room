@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Future Column</title>
+<title>Kelajak ustuni</title>
 <style>
   :root { --bg:#12161f; --panel:#1b2230; --line:#34405a; --text:#eef1f7; --muted:#b3bcd0; --accent:#ffc857; --good:#7ee0a3; --bad:#ff9b9b; }
   * { box-sizing:border-box; }
@@ -28,28 +28,26 @@
 </head>
 <body>
 <main>
-  <h1>The Future Column</h1>
-  <p class="muted">A retention team wants a model to decide whom to call today. The prediction is made before any call and before a customer leaves.</p>
-  <div class="goal"><strong>Goal:</strong> Select exactly the four fields the team could know before the call. Do not use information created after the customer leaves.</div>
-
+  <h1>Kelajak ustuni</h1>
+  <p class="muted">Mijozlarni saqlash guruhi bugun kimga qo‘ng‘iroq qilishni aniqlamoqchi. Bashorat qo‘ng‘iroqdan va mijoz ketishidan oldin qilinadi.</p>
+  <div class="goal"><strong>Vazifa:</strong> Qo‘ng‘iroqdan oldin ma’lum bo‘ladigan aynan to‘rtta ustunni tanlang. Mijoz ketganidan keyin yoziladigan ma’lumotni ishlatmang.</div>
   <fieldset>
-    <legend>Which fields can be model inputs before the call?</legend>
-    <label><input type="checkbox" value="contract"> Contract type on today's account</label>
-    <label><input type="checkbox" value="tenure"> Account age, measured today in months</label>
-    <label><input type="checkbox" value="contact"> Days since the last contact, measured today</label>
-    <label><input type="checkbox" value="fee"> Monthly fee on today's account</label>
-    <label><input type="checkbox" value="cancel-date"> Cancellation date, recorded when the customer leaves</label>
-    <label><input type="checkbox" value="closing-reason"> Closing reason, entered after the customer leaves</label>
+    <legend>Qo‘ng‘iroqdan oldin qaysi ustunlarni modelga berish mumkin?</legend>
+    <label><input type="checkbox" value="contract"> Bugungi shartnoma turi</label>
+    <label><input type="checkbox" value="tenure"> Bugungi hisob bo‘yicha mijozlik muddati (oy)</label>
+    <label><input type="checkbox" value="contact"> Oxirgi aloqa bo‘lganidan beri o‘tgan kunlar</label>
+    <label><input type="checkbox" value="fee"> Bugungi oylik to‘lov</label>
+    <label><input type="checkbox" value="cancel-date"> Mijoz ketganida yoziladigan bekor qilish sanasi</label>
+    <label><input type="checkbox" value="closing-reason"> Mijoz ketganidan keyin kiritiladigan sabab</label>
   </fieldset>
-
-  <button id="check" type="button">Check the fields</button>
+  <button id="check" type="button">Ustunlarni tekshirish</button>
   <p id="feedback" role="status" aria-live="polite"></p>
   <div id="exit-box">
-    <p>The door code is:</p>
+    <p>Chiqish kodi:</p>
     <p id="exit-code"></p>
-    <p class="muted">Type this code under the room to open the door.</p>
+    <p class="muted">Eshikni ochish uchun kodni xona ostiga kiriting.</p>
   </div>
-  <p class="lesson">Lesson link: M3C5, leakage. A feature recorded only after the outcome is not available before the prediction. Verify the exact wording and slide reference in your lesson materials.</p>
+  <p class="lesson">Manba: TOPICS.md, T02 kartasi. Natijadan keyin yozilgan belgi bashorat vaqtida mavjud bo‘lmaydi va modelga kiritilmaydi. Bu xona TOPICS.md bilan tekshirildi; original M3C5 slaydlari alohida tekshirilmagan.</p>
 </main>
 <script>
 (function () {
@@ -61,7 +59,6 @@
   var feedback = document.getElementById("feedback");
   var box = document.getElementById("exit-box");
   var code = document.getElementById("exit-code");
-
   check.addEventListener("click", function () {
     var selected = Array.from(document.querySelectorAll('input[type="checkbox"]:checked')).map(function (input) { return input.value; });
     var correct = selected.length === allowed.size && selected.every(function (value) { return allowed.has(value); });
@@ -69,14 +66,14 @@
     if (!correct) {
       var futureSelected = selected.includes("cancel-date") || selected.includes("closing-reason");
       feedback.textContent = futureSelected
-        ? "Hint: At prediction time the customer has not left yet. Leave out fields recorded during or after cancellation, then try again."
+        ? "Maslahat: Bashorat paytida mijoz hali ketmagan. Bekor qilish vaqtida yoki undan keyin yoziladigan ustunlarni olib tashlab, yana urinib ko‘ring."
         : selected.length !== allowed.size
-          ? "Hint: Choose four fields. Ask whether each one exists before today's call."
-          : "Hint: One selected field is not available before the call. Review when each field is recorded.";
+          ? "Maslahat: To‘rtta ustunni tanlang. Har biri bugungi qo‘ng‘iroqdan oldin mavjudmi, deb o‘ylang."
+          : "Maslahat: Tanlangan ustunlardan biri qo‘ng‘iroqdan oldin mavjud emas. Har bir ma’lumot qachon yozilishini tekshiring.";
       box.classList.remove("on");
       return;
     }
-    feedback.textContent = "Correct. These four fields exist before the call; the two cancellation fields reveal the future.";
+    feedback.textContent = "To‘g‘ri. Bu to‘rtta ustun qo‘ng‘iroqdan oldin mavjud; qolgan ikkitasi kelajakdagi natijani ochib beradi.";
     code.textContent = CODE;
     box.classList.add("on");
     parent.postMessage({ type: "room-solved", slot: SLOT, code: CODE }, "*");
