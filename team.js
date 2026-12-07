@@ -3,5 +3,5 @@
 // slots: rooms in play order. Delete a slot if your team has fewer authors.
 window.TEAM = {
   name: "Game Room",
-  slots: ["room-1", "room-2"]
+  slots: ["room-1", "room-2", "room-3", "room-4"]
 };
