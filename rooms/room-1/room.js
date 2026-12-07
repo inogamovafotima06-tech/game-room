@@ -1,6 +1,6 @@
 registerRoom({
   slot: "room-1",
-  status: "todo",
+  status: "ready",
   title: "Hech kimni o‘tkazib yubormang",
   topic: "Logistik regressiya: qaror chegarasi",
   lesson: "M4C2",
