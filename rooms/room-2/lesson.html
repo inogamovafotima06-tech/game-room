@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qaror chegarasi — o‘quv ma’lumotnomasi</title>
+<style>
+body{margin:24px;background:#111923;color:#edf4fa;font:16px/1.6 system-ui,sans-serif}main{max-width:760px;margin:auto}a{color:#7fe0c4}section{padding:18px;background:#1c2938;border-radius:12px;margin:18px 0}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px;border-bottom:1px solid #526175}.note{color:#c4d1dd}code{color:#ffda8b}
+</style>
+</head>
+<body><main>
+<h1>Qaror chegarasi</h1>
+<p class="note">T05 / M4C2 mavzusi uchun sintetik o‘quv ma’lumotnomasi. Bu original dars slaydi emas va uning raqamlarini da’vo qilmaydi. Original material bo‘lmagani uchun o‘qituvchi ushbu muqobil materialdan foydalanishga ruxsat berdi. Misollardagi sonlar o‘ylab topilgan.</p>
+<section id="decision-rule">
+<h2>1. Ehtimoldan qarorga</h2>
+<p>Model bergan ketish ehtimolini <code>p</code>, tanlangan chegarani <code>t</code> deb olamiz. Qoida: <strong>p ≥ t bo‘lsa Yes (ogohlantirish), p &lt; t bo‘lsa No</strong>. Tenglik ham Yes hisoblanadi.</p>
+<table><caption>Bitta o‘zgarmas ehtimol, uchta chegara</caption><thead><tr><th scope="col">Ehtimol p</th><th scope="col">Chegara t</th><th scope="col">Natija</th></tr></thead><tbody>
+<tr><td>0.46</td><td>0.40</td><td>Yes: 0.46 ≥ 0.40</td></tr>
+<tr><td>0.46</td><td>0.46</td><td>Yes: tenglik</td></tr>
+<tr><td>0.46</td><td>0.47</td><td>No: 0.46 &lt; 0.47</td></tr>
+</tbody></table>
+</section>
+<section id="fixed-model">
+<h2>2. Chegara modelni qayta o‘qitmaydi</h2>
+<p>Bu xonada model bergan ehtimollar oldindan belgilangan. Slayder faqat shu ehtimollarni yangi chegara bilan solishtiradi. Model parametrlari ham, mijozlarning ehtimollari ham o‘zgarmaydi; qayta o‘qitish bajarilmaydi.</p>
+<p>Bir xil mijozlar va o‘zgarmas ehtimollarda chegarani oshirish Yes javoblar sonini oshirmaydi. Chegarani pasaytirish esa Yes javoblar sonini kamaytirmaydi. Son o‘zgarmasligi ham mumkin.</p>
+</section>
+<section id="errors">
+<h2>3. Ikki xil xato</h2>
+<p><strong>Yolg‘on ogohlantirish:</strong> mijoz qolgan, lekin model Yes degan. <strong>O‘tkazib yuborish:</strong> mijoz ketgan, lekin model No degan. Mos chegara topshiriqning xatolar haqidagi shartiga bog‘liq; 0.50 doim eng yaxshi tanlov emas.</p>
+</section>
+<p><a href="index.html">Topishmoqqa qaytish</a></p>
+</main></body>
+</html>
