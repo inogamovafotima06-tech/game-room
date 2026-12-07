@@ -1,23 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Room 3 (under construction)</title>
+<title>Matn ichidagi son</title>
 <style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box;
-         font: 16px/1.5 system-ui, "Segoe UI", sans-serif; background: #151a24; color: #e8ebf2; text-align: center; }
-  main { max-width: 32rem; }
-  h1 { font-size: 1.4rem; margin: 0 0 .5rem; }
-  p { margin: .5rem 0; color: #b7bfd0; }
-  code { background: #232b3b; padding: 2px 6px; border-radius: 4px; color: #e8ebf2; }
+:root{color-scheme:dark;--bg:#111923;--panel:#1c2938;--line:#35485e;--text:#edf4fa;--muted:#b4c5d6;--accent:#7fe0c4;--good:#9be7b2;--bad:#ffaaaa}*{box-sizing:border-box}body{margin:0;padding:24px;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}main{max-width:780px;margin:auto}h1{font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.2}.eyebrow,.muted,footer{color:var(--muted)}.eyebrow{color:var(--accent);font-size:.85rem}section{padding:20px;margin:18px 0;background:var(--panel);border:1px solid var(--line);border-radius:14px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--muted)}fieldset{border:0;padding:0;margin:12px 0}legend{font-weight:700;margin-bottom:6px}label{display:flex;gap:9px;padding:8px;cursor:pointer}input{accent-color:var(--accent)}button{font:inherit;font-weight:700;background:var(--accent);color:#102822;border:0;border-radius:8px;padding:11px 18px;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #ffda8b;outline-offset:3px}#feedback{min-height:3em;font-weight:600}#feedback.bad{color:var(--bad)}#feedback.good{color:var(--good)}#reward[hidden]{display:none}#exit-code{font-size:1.8rem;letter-spacing:.15em;color:#ffda8b}footer{font-size:.9rem;border-top:1px solid var(--line);padding-top:14px}
 </style>
 </head>
-<body>
-<main>
-  <h1>Room 3 is being built</h1>
-  <p>This room is being built by its author. Come back after the pull request is merged.</p>
-  <p>Author: the work lives in <code>rooms/room-3/</code>. Replace this page with your puzzle.</p>
+<body><main>
+<p class="eyebrow">ROOM 3 · T03 · M3C1</p>
+<h1>Matn ichidagi son</h1>
+<p>To‘lovlar jadvalini modelga tayyorlayapsiz. <code>TotalCharges</code> ustuni sonlarga o‘xshaydi, ammo matn sifatida saqlangan.</p>
+<section><h2>1-qadam: muammoli qatorni toping</h2>
+<p class="muted">Faqat bitta qiymat bo‘sh joylardan iborat. Son formatiga o‘tkazishda qaysi qator muammo beradi?</p>
+<div class="table-wrap"><table><caption>O‘ylab topilgan sakkizta yozuv</caption><thead><tr><th scope="col">Qator</th><th scope="col">Mijozlik muddati (oy)</th><th scope="col">TotalCharges (matn)</th></tr></thead><tbody>
+<tr><td>R01</td><td>12</td><td>420.00</td></tr><tr><td>R02</td><td>4</td><td>88.50</td></tr><tr><td>R03</td><td>36</td><td>1520.75</td></tr><tr><td>R04</td><td>0</td><td>bo‘sh (faqat probel)</td></tr><tr><td>R05</td><td>9</td><td>301.20</td></tr><tr><td>R06</td><td>20</td><td>805.00</td></tr><tr><td>R07</td><td>2</td><td>41.90</td></tr><tr><td>R08</td><td>15</td><td>517.30</td></tr>
+</tbody></table></div>
+<fieldset><legend>Qaysi qator son formatiga o‘tmaydi?</legend>
+<label><input type="radio" name="row" value="R01"> R01</label><label><input type="radio" name="row" value="R04"> R04</label><label><input type="radio" name="row" value="R06"> R06</label><label><input type="radio" name="row" value="R08"> R08</label>
+</fieldset>
+<fieldset><legend><code>pd.to_numeric(errors="coerce")</code> bilan o‘tkazilganda shu qiymat nima bo‘ladi?</legend>
+<label><input type="radio" name="result" value="zero"> 0 — nol to‘lov</label><label><input type="radio" name="result" value="missing"> Missing qiymat (NaN); qator qoladi</label><label><input type="radio" name="result" value="delete"> Qator jadvaldan o‘chadi</label>
+</fieldset>
+<button id="check" type="button">Javobni tekshirish</button><p id="feedback" role="status" aria-live="polite"></p>
+<div id="reward" hidden><p>Eshik kodi:</p><strong id="exit-code"></strong><p class="muted">Eshikni ochish uchun kodni xona ostiga kiriting.</p></div>
+</section>
+<footer>Manba: TOPICS.md, T03 kartasi (“Key fact to verify”). Kurs misolida TotalCharges ustuni bo‘sh matnlar sabab matn sifatida o‘qiladi; errors="coerce" bo‘sh qiymatni missing qiladi, nolga tenglashtirmaydi. Bu xona foydalanuvchi tasdiqlagan TOPICS.md bilan tekshirildi; original M3C1 notebook/slaydlari mavjud emas edi.</footer>
 </main>
-</body>
-</html>
+<script>
+(function(){"use strict";var solved=false;var feedback=document.getElementById("feedback");document.getElementById("check").addEventListener("click",function(){var row=document.querySelector('input[name="row"]:checked');var result=document.querySelector('input[name="result"]:checked');if(!row||!result){feedback.className="bad";feedback.textContent="Maslahat: Avval qatorni, keyin konvertatsiya natijasini tanlang.";return;}if(row.value!=="R04"||result.value!=="missing"){feedback.className="bad";feedback.textContent=row.value!=="R04"?"Maslahat: Mijozlik muddati 0 bo‘lgan qatorga qarang. Bo‘sh qiymat matn bo‘lib qolgan.":"Maslahat: errors=coerce noto‘g‘ri matnni nolga yoki o‘chirilgan qatorga emas, missing qiymatga aylantiradi.";return;}feedback.className="good";feedback.textContent="To‘g‘ri. Bo‘sh tekst son emas; konvertatsiyadan keyin qiymat missing bo‘ladi, qator esa saqlanadi.";document.getElementById("exit-code").textContent="COERCE";document.getElementById("reward").hidden=false;if(!solved)parent.postMessage({type:"room-solved",slot:"room-3",code:"COERCE"},"*");solved=true;});}());
+</script></body></html>
